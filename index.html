@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Bosphore — Kebab, Tacos & Burgers à Les Hauts-d'Anjou</title>
 <meta name="description" content="Le Bosphore, kebab grillé minute à Les Hauts-d'Anjou. Kebabs, tacos, burgers, paninis, assiettes et desserts faits maison. Sur place et à emporter — 07 52 95 78 78.">
-<meta name="theme-color" content="#f5ecdc">
+<meta name="theme-color" content="#a3271f">
+<link rel="icon" type="image/png" href="/assets/icone.png">
+<link rel="apple-touch-icon" href="/assets/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============ TOKENS ============ */
 :root{
@@ -127,60 +129,6 @@ h1,h2,h3{font-family:'Bebas Neue', sans-serif; letter-spacing:1.5px; text-transf
 .mobile-panel a{ font-family:'Bebas Neue', sans-serif; font-size:34px; color:var(--charcoal); }
 
 /* ============ HERO ============ */
-.hero{
-  min-height:100vh;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  padding:140px 24px 80px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(163,39,31,0.12), transparent 60%),
-    radial-gradient(ellipse at 85% 90%, rgba(150,89,27,0.10), transparent 55%),
-    var(--cream);
-}
-.hero-glow{
-  position:absolute; inset:0; pointer-events:none;
-  background:repeating-linear-gradient(115deg, rgba(43,29,20,0.02) 0 2px, transparent 2px 4px);
-}
-.hero .eyebrow{ font-size:14px; }
-.hero h1{
-  font-size:clamp(64px,13vw,150px);
-  color:var(--charcoal);
-  margin-top:14px;
-}
-.hero h1 span{ color:var(--flame); }
-.hero .sub{
-  font-style:italic;
-  color:var(--skewer);
-  font-size:clamp(16px,2vw,20px);
-  margin-top:16px;
-  max-width:520px;
-}
-.badge-strip{
-  margin-top:28px;
-  font-family:'Space Mono', monospace;
-  font-size:13px;
-  letter-spacing:.5px;
-  color:var(--saffron);
-  background:rgba(150,89,27,0.10);
-  border:1px solid rgba(150,89,27,0.35);
-  padding:10px 20px;
-  border-radius:30px;
-}
-.new-strip{
-  margin-top:14px;
-  font-family:'Space Mono', monospace;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.5px;
-  color:var(--cream);
-  background:var(--flame);
-  padding:10px 20px;
-  border-radius:30px;
-  box-shadow:0 4px 14px rgba(163,39,31,.3);
-}
-.hero-ctas{ display:flex; gap:18px; margin-top:38px; flex-wrap:wrap; justify-content:center; }
 .btn{
   display:inline-flex; align-items:center; gap:10px;
   font-family:'Space Mono', monospace; font-weight:700; font-size:15px; letter-spacing:.5px;
@@ -190,6 +138,67 @@ h1,h2,h3{font-family:'Bebas Neue', sans-serif; letter-spacing:1.5px; text-transf
 .btn-primary:hover{ transform:translateY(-2px); }
 .btn-outline{ border:1.5px solid var(--skewer); color:var(--charcoal); }
 .btn-outline:hover{ border-color:var(--saffron); color:var(--saffron); }
+
+/* ============ PREMIER ÉCRAN ============ */
+.nav .logo{ display:flex; align-items:center; gap:8px; }
+.nav .logo img{ width:40px; height:auto; }
+.nav:not(.scrolled) .logo, .nav:not(.scrolled) .logo span, .nav:not(.scrolled) .nav-links a{ color:var(--cream); }
+.nav:not(.scrolled) .nav-links a::after{ background:#e9b44c; }
+.nav:not(.scrolled) .nav-cta{ background:#e9b44c; color:var(--charcoal); box-shadow:0 3px 0 var(--charcoal); }
+.nav:not(.scrolled) .burger:not(.open) span{ background:var(--cream); }
+.nav .burger{ z-index:101; }
+body:has(.mobile-panel.open) .nav .logo, body:has(.mobile-panel.open) .nav .logo span{ color:var(--charcoal); }
+.hero{ position:relative; overflow:hidden; background:var(--flame); color:var(--cream); padding:120px 24px 90px; min-height:100vh; display:flex; align-items:center; }
+.hero-grid{ width:100%; max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:1.15fr .85fr; grid-template-areas:"titre mascotte" "suite mascotte"; column-gap:48px; align-items:center; }
+.hero-title{ grid-area:titre; align-self:end; }
+.hero-more{ grid-area:suite; align-self:start; }
+.hero h1{ font-family:'Alfa Slab One', serif; font-weight:400; text-transform:uppercase; line-height:1; }
+.hero h1 small{ display:block; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:clamp(24px,3vw,40px); letter-spacing:10px; color:#e9b44c; }
+.hero h1 span{ display:block; font-size:clamp(46px,7vw,92px); color:var(--cream); text-shadow:5px 5px 0 var(--charcoal); }
+.hero-kinds{ font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:clamp(19px,2.2vw,28px); letter-spacing:5px; margin-top:16px; }
+.hero .sub{ font-style:italic; font-size:17px; margin-top:10px; opacity:.9; }
+.hero-pill{ display:inline-block; margin-top:16px; background:#e9b44c; color:var(--charcoal); font-family:'Barlow Condensed', sans-serif; font-weight:700; letter-spacing:2px; padding:8px 22px; border-radius:30px; }
+.hero-art{ grid-area:mascotte; justify-self:center; width:min(100%,430px); aspect-ratio:1; position:relative; display:grid; place-items:center; }
+.hero-art::before{ content:""; position:absolute; inset:6%; border-radius:50%; background:#8e1f19; }
+.hero-art::after{ content:""; position:absolute; inset:0; border-radius:50%; border:4px dotted #e9b44c; }
+.hero-art img{ position:relative; z-index:1; width:76%; height:auto; animation:flotte 3.5s ease-in-out infinite; }
+@keyframes flotte{ 50%{ transform:translateY(-10px); } }
+.hero-vague{ position:absolute; left:0; right:0; bottom:0; height:34px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M0 10Q20 -2 40 10T80 10M0 26Q20 14 40 26T80 26' fill='none' stroke='%23e9b44c' stroke-width='4'/%3E%3C/svg%3E") repeat-x; }
+.app-card{ margin-top:26px; max-width:580px; display:flex; align-items:center; gap:24px; background:var(--cream); color:var(--charcoal); border-radius:20px; padding:20px 22px; box-shadow:8px 8px 0 var(--charcoal); }
+.app-text{ flex:1; }
+.app-title{ font-family:'Alfa Slab One', serif; font-size:23px; line-height:1.15; }
+.app-perks{ display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:14px; }
+.app-link{ display:flex; justify-content:space-between; margin-top:14px; padding:12px 18px; border-radius:12px; background:var(--charcoal); color:#f4c25a; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:21px; letter-spacing:1px; }
+.app-qr{ display:none; }
+.hero-ctas{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+.hero .btn-outline{ border-color:var(--cream); color:var(--cream); padding:13px 22px; }
+.hero-news{ margin-top:18px; font-size:15px; }
+.hero-news strong{ color:#f4c25a; }
+@media (min-width:961px){
+  .app-qr{ display:block; text-align:center; font-size:12px; }
+  .app-qr svg{ width:128px; height:128px; border-radius:10px; }
+}
+@media (max-width:860px){
+  .hero{ padding:80px 20px 70px; }
+  .hero-grid{ grid-template-columns:1fr; grid-template-areas:"mascotte" "titre" "suite"; text-align:center; justify-items:center; }
+  .hero-art{ width:210px; }
+  .hero-title{ margin-top:14px; }
+  .hero .sub{ display:none; }
+  .app-card{ margin-left:auto; margin-right:auto; text-align:left; }
+  .hero-ctas{ justify-content:center; }
+}
+
+@media (max-width:860px){
+  .hero{ padding-top:70px; }
+  .hero-art{ width:150px; }
+  .hero-title{ margin-top:8px; }
+  .hero h1 small{ font-size:20px; }
+  .hero-kinds{ margin-top:10px; font-size:17px; letter-spacing:3px; }
+  .grille{ display:none; }
+  .hero-pill{ margin-top:10px; font-size:14px; padding:5px 16px; }
+  .app-card{ margin-top:16px; padding:16px; box-shadow:5px 5px 0 var(--charcoal); }
+  .app-title{ font-size:20px; }
+}
 
 /* skewer signature element, reused as section divider */
 .skewer{ display:flex; align-items:center; width:100%; height:16px; margin:0 auto; max-width:560px; }
@@ -358,7 +367,7 @@ footer .foot-links a:hover{ color:var(--saffron); }
 
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
-  <a href="#accueil" class="logo">LE <span>BOSPHORE</span></a>
+  <a href="#accueil" class="logo"><img src="assets/mascotte.png" alt="">LE <span>BOSPHORE</span></a>
   <div class="nav-links">
     <a href="#accueil">Accueil</a>
     <a href="#menu">Notre menu</a>
@@ -380,17 +389,34 @@ footer .foot-links a:hover{ color:var(--saffron); }
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="accueil">
-  <div class="hero-glow"></div>
-  <div class="eyebrow">Grillé minute</div>
-  <h1>LE <span>BOSPHORE</span></h1>
-  <p class="sub">Le goût authentique du kebab à Les Hauts-d'Anjou.</p>
-  <div class="new-strip">🆕 Nouveau : Cordon bleu & Mozzarella Sticks</div>
-  <div class="badge-strip">⭐ Plus de 40 spécialités : kebabs, burgers, tacos, paninis, assiettes, desserts…</div>
-  <div class="hero-ctas">
-    <a href="#menu" class="btn btn-primary">🍽️ Voir le menu</a>
-    <a href="#contact" class="btn btn-outline">📍 Nous trouver</a>
+  <div class="hero-grid">
+    <div class="hero-title">
+      <h1><small>LE</small> <span>BOSPHORE</span></h1>
+      <p class="hero-kinds">KEBAB · TACOS · BURGERS</p>
+      <p class="sub">Le goût authentique du kebab à Les Hauts-d'Anjou.</p>
+      <div class="hero-pill"><span class="grille">GRILLÉ MINUTE · </span>SUR PLACE · À EMPORTER</div>
+    </div>
+    <div class="hero-art"><img src="assets/mascotte.png" alt="La mascotte burger du Bosphore"></div>
+    <div class="hero-more">
+      <div class="app-card">
+        <div class="app-text">
+          <p class="app-title">Votre kebab prêt quand vous arrivez</p>
+          <div class="app-perks"><span>⏱️ Sans attendre</span><span>🎁 Points fidélité</span></div>
+          <a href="/app/" class="app-link"><span>JE COMMANDE SUR L'APPLI</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="app-qr">
+          <svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code vers l'application Le Bosphore 49"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM31 15h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1z" fill="#2b1d14"/></svg>
+          Scannez-moi
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-outline">🍽️ Voir le menu</a>
+        <a href="#contact" class="btn btn-outline">📍 Nous trouver</a>
+      </div>
+      <p class="hero-news"><strong>Nouveau :</strong> Cordon bleu & Mozzarella Sticks<br>Plus de 40 spécialités : kebabs, burgers, tacos, paninis, assiettes, desserts…</p>
+    </div>
   </div>
-  <div class="scroll-cue">Découvrir ↓</div>
+  <div class="hero-vague"></div>
 </header>
 
 <!-- ============ SPECIALTIES ============ -->

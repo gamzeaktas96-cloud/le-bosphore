@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Application Le Bosphore 49</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;background:#f5ecdc;color:#2b1d14;font-family:system-ui,sans-serif;text-align:center}
+a{display:block;width:100%;max-width:320px;padding:16px;border-radius:8px;background:#a3271f;color:#f5ecdc;font-weight:700;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Le Bosphore 49</h1>
+<a id="ios" href="https://apps.apple.com/fr/app/le-bosphore-49/id6825598949">Télécharger sur l'App Store</a>
+<a id="android" href="" hidden>Télécharger sur Google Play</a>
+<a href="/">Retour au site</a>
+<script>
+var IOS = document.getElementById('ios').href;
+var ANDROID = "https://play.google.com/store/apps/details?id=fr.lebosphore49.app";
+var ua = navigator.userAgent;
+if (ANDROID) { var a = document.getElementById('android'); a.href = ANDROID; a.hidden = false; }
+if (/iPhone|iPad|iPod/i.test(ua)) { location.replace(IOS); }
+else if (/Android/i.test(ua)) { location.replace(ANDROID); }
+</script>
+</body>
+</html>
